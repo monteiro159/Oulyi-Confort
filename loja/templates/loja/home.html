@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oulyi Confort | Estilo e Bem-estar</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Estilos baseados no padrão visual de e-commerce moderno */
+        body {
+            background-color: #fcfcfc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-dark {
+            background-color: #1a1a1a !important;
+            padding: 1.2rem;
+        }
+
+        .search-bar {
+            border-radius: 25px;
+            border: none;
+            padding-left: 20px;
+        }
+
+        /* Menu de Categorias */
+        .category-nav {
+            background-color: #262626;
+            color: white;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .category-item {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category-item:hover {
+            color: #40e0d0;
+        }
+
+        /* Banner Oulyi Confort */
+        .carousel-item img {
+            height: 450px;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+
+        .btn-orange {
+            background-color: #ff8c00;
+            color: white;
+            border-radius: 0;
+            font-weight: bold;
+            border: none;
+            padding: 12px 30px;
+        }
+
+        .brand-highlight {
+            color: #ff8c00;
+        }
+
+        /* Vitrine */
+        .card-produto {
+            border: none;
+            transition: 0.4s;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card-produto:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .price-tag {
+            color: #1a1a1a;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .badge-new {
+            background-color: #40e0d0;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-weight: bold;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold fs-3" href="/">OULYI CONFORT</a>
+
+            <input class="form-control w-50 search-bar d-none d-md-block" type="search"
+                placeholder="Olá, o que a Oulyi pode oferecer hoje?">
+
+            <div class="text-white small text-end">
+                <span class="d-block opacity-75">Central de</span>
+                <strong>atendimento</strong>
+            </div>
+        </div>
+    </nav>
+
+    <div class="category-nav">
+        <div class="container d-flex justify-content-center gap-5">
+            <span class="category-item">Acessórios</span>
+            <span class="category-item">Camisetas</span>
+            <span class="category-item">Calças</span>
+            <span class="category-item">Premium</span>
+        </div>
+    </div>
+
+    <div id="bannerOulyi" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.tcdn.com.br/img/img_prod/697730/1689252322_banner_desktop_1.jpg"
+                    class="d-block w-100" alt="Coleção Oulyi Confort">
+                <div class="carousel-caption text-start container pb-5">
+                    <h1 class="display-3 fw-bold">CONFORTO<br><span class="brand-highlight">OULYI</span></h1>
+                    <p class="fs-5 mb-4">Sinta o bem-estar em cada fibra.</p>
+                    <button class="btn btn-orange">CONHECER COLEÇÃO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5 pt-4">
+        <h2 class="text-center mb-5 fw-light text-uppercase">Confira <strong>NOSSOS LANÇAMENTOS</strong></h2>
+
+        <div class="row">
+            {% for produto in produtos %}
+            <div class="col-6 col-md-3 mb-4">
+                <div class="card card-produto h-100 position-relative text-center">
+                    {% if produto.lancamento %}
+                    <div class="badge-new shadow-sm">NEW</div>
+                    {% endif %}
+
+                    <img src="{{ produto.imagem_url }}" class="card-img-top mb-3 img-fluid" alt="{{ produto.nome }}">
+
+                    <div class="card-body p-0">
+                        <p class="text-muted small mb-1 text-uppercase">{{ produto.categoria.nome }}</p>
+                        <h6 class="mb-2 fw-normal">{{ produto.nome }}</h6>
+                        <p class="price-tag mb-3">R$ {{ produto.preco_atual }}</p>
+
+                        <a href="#" class="btn btn-outline-dark btn-sm w-100 py-2">SAIBA MAIS</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">Aguardando as novidades da Oulyi Confort...</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
